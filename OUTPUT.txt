@@ -1,0 +1,130 @@
+================================================================================
+HEALTH INSURANCE CLAIM PROCESSING SYSTEM - DEMONSTRATION
+================================================================================
+
+1. CREATING SAMPLE CLAIMS
+--------------------------------------------------------------------------------
+✓ Created 7 sample claims
+
+2. VIEWING ALL CLAIMS
+--------------------------------------------------------------------------------
+====================================================================================================
+Claim ID     Type         Patient Name         Amount       Approved     Status      
+====================================================================================================
+CLM1001      Medical      John Doe             $5000.00     $4000.00     Approved    
+CLM1002      Dental       Jane Smith           $1500.00     $1050.00     Approved    
+CLM1003      Vision       Bob Johnson          $500.00      $300.00      Approved    
+CLM1004      Emergency    Alice Williams       $15000.00    $13500.00    Approved    
+CLM1005      Medical      Charlie Brown        $8000.00     $6400.00     Approved    
+CLM1006      Dental       Diana Prince         $800.00      $560.00      Approved    
+CLM1007      Vision       Edward Norton        $1200.00     $720.00      Approved    
+====================================================================================================
+
+3. VIEWING STATISTICS
+--------------------------------------------------------------------------------
+============================================================
+CLAIM STATISTICS
+============================================================
+Total Claims: 7
+Total Claim Amount: $32000.00
+Total Approved Amount: $25330.00
+
+Claims by Type:
+  Medical: 2
+  Dental: 2
+  Vision: 2
+  Emergency: 1
+
+Claims by Status:
+  Approved: 7
+============================================================
+
+4. SEARCHING FOR SPECIFIC CLAIM
+--------------------------------------------------------------------------------
+Found Claim ID: CLM1001
+  Type: Medical
+  Patient: John Doe
+  Amount: $5000.00
+  Approved: $4000.00
+
+5. FILTERING CLAIMS BY TYPE
+--------------------------------------------------------------------------------
+Medical Claims: 2
+
+6. FILTERING CLAIMS BY STATUS
+--------------------------------------------------------------------------------
+Approved Claims: 7
+
+================================================================================
+DEMONSTRATION COMPLETE
+================================================================================
+
+Data saved to: demo_claims_data.txt
+You can view the text file to see the stored data structure.
+
+================================================================================
+SAMPLE FILE OUTPUT (claims_data.txt format)
+================================================================================
+
+CLM1001|Medical|John Doe|POL001|5000.00|4000.00|2024-01-15|2024-03-15 10:30:45|Approved|Surgery
+CLM1002|Dental|Jane Smith|POL002|1500.00|1050.00|2024-01-20|2024-03-15 10:30:46|Approved|Root Canal
+CLM1003|Vision|Bob Johnson|POL003|500.00|300.00|2024-01-25|2024-03-15 10:30:47|Approved|Eye Exam & Glasses
+CLM1004|Emergency|Alice Williams|POL004|15000.00|13500.00|2024-02-01|2024-03-15 10:30:48|Approved|Accident
+CLM1005|Medical|Charlie Brown|POL005|8000.00|6400.00|2024-02-10|2024-03-15 10:30:49|Approved|Hospital Stay
+CLM1006|Dental|Diana Prince|POL006|800.00|560.00|2024-02-15|2024-03-15 10:30:50|Approved|Cleaning
+CLM1007|Vision|Edward Norton|POL007|1200.00|720.00|2024-02-20|2024-03-15 10:30:51|Approved|Contact Lenses
+
+================================================================================
+POLYMORPHISM DEMONSTRATION
+================================================================================
+
+The system demonstrates polymorphism through:
+
+1. Virtual Functions:
+   - Base class Claim has pure virtual functions:
+     * virtual double calculateApproval() = 0;
+     * virtual std::string getClaimType() const = 0;
+   - Each derived class implements these differently
+
+2. Runtime Polymorphism:
+   - Base class pointer can point to any derived class
+   - Example:
+     std::unique_ptr<Claim> claim = std::make_unique<MedicalClaim>(...);
+     double approved = claim->calculateApproval(); // Calls MedicalClaim version
+   
+3. Derived Classes:
+   - MedicalClaim: 80% coverage, max $50,000
+   - DentalClaim: 70% coverage, max $10,000
+   - VisionClaim: 60% coverage, max $2,000
+   - EmergencyClaim: 90% coverage, max $100,000
+
+4. Common Interface:
+   - All claim types use the same processClaim() method
+   - ClaimProcessor can handle any Claim subclass uniformly
+   - Polymorphic behavior through virtual function dispatch
+
+================================================================================
+FILE HANDLING DEMONSTRATION
+================================================================================
+
+1. Automatic Saving:
+   - Claims are automatically saved to text file when added
+   - Data persists between application sessions
+
+2. File Operations:
+   - saveClaims(): Writes all claims to claims_data.txt
+   - loadClaims(): Reads claims from file on startup
+   - Pipe-delimited format for easy parsing
+
+3. Data Structure:
+   - Each claim is converted to string using toFileString()
+   - All claims stored as lines in text file
+   - Format: ClaimID|Type|Patient|Policy|Amount|Approved|Date|Submission|Status|Info
+
+4. File Format:
+   - Simple text format, one claim per line
+   - Pipe (|) delimited for easy parsing
+   - Human-readable and easy to debug
+
+================================================================================
+
